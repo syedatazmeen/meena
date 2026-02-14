@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> insane one file app </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+  <h2>INSANE MODE</h2>
+  <input id="search" placeholder="Type to filter… ( / )">
+</header>
+
+<main class="grid" id="app" aria-live="polite"></main>
+
+<script>
+/* ====== HARDCORE JS ====== */
+
+
+// GLOBAL STATE
+const state = {
+  items: [
+    "Routing Engine",
+    "Virtual DOM Concept",
+    "State Machine",
+    "Accessibility Layer",
+    "Performance Optimizer",
+    "Keyboard Navigation"
+  ],
+  query: ""
+};
+
+// RENDER FUNCTION
+function render() {
+  const app = document.getElementById("app");
+  const filtered = state.items.filter(i =>
+    i.toLowerCase().includes(state.query)
+  );
+
+  app.innerHTML = filtered.length
+    ? filtered.map(i => `
+        <div class="card" tabindex="0">${i}</div>
+      `).join("")
+    : "<p>No results</p>";
+}
+// INPUT HANDLER
+document.getElementById("search").addEventListener("input", e => {
+  state.query = e.target.value.toLowerCase();
+  render();
+});
+
+// KEYBOARD SHORTCUT (/ focuses search)
+window.addEventListener("keydown", e => {
+  if (e.key === "/") {
+    e.preventDefault();
+    document.getElementById("search").focus();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

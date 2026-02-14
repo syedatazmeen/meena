@@ -1,0 +1,42 @@
+
+:root {
+  --bg:#020617;
+  --panel:#020617;
+  --card:#020617;
+  --text:#e5e7eb;
+  --accent:#22d3ee;
+}
+body {
+  margin:0;
+  font-family: system-ui;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+input {
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  outline:2px solid var(--accent);
+  background:#020617;
+  color:var(--text);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  padding:16px;
+}
+.card {
+  background:var(--card);
+  padding:16px;
+  border-radius:10px;
+  outline:1px solid #1e293b;
+}

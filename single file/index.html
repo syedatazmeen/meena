@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> extrme single file</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Extreme Single File Website</title>
+
+<style>
+/* ====== ADVANCED CSS ====== */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+main {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform .3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Hard Mode UI</h1>
+  <button onclick="toggle()">Theme</button>
+</header>
+
+<main>
+  <div class="grid" id="app"></div>
+</main>
+
+<script>
+/* ====== ADVANCED JS (INLINE) ====== */
+
+// STATE
+let dark = true;
+
+// DATA (mock API)
+const data = [
+  { title: "Routing", desc: "Client side navigation" },
+  { title: "State", desc: "Central app state" },
+  { title: "Performance", desc: "Optimized rendering" }
+];
+
+// RENDER
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = data.map(d => `
+    <div class="card">
+      <h2>${d.title}</h2>
+      <p>${d.desc}</p>
+    </div>
+  `).join("");
+}
+
+// THEME TOGGLE
+function toggle() {
+  dark = !dark;
+  document.documentElement.style.setProperty(
+    "--bg", dark ? "#0f172a" : "#f8fafc"
+  );
+  document.documentElement.style.setProperty(
+    "--card", dark ? "#1e293b" : "#e5e7eb"
+  );
+  document.documentElement.style.setProperty(
+    "--text", dark ? "#e5e7eb" : "#0f172a"
+  );
+}
+
+render();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>

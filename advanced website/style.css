@@ -1,0 +1,53 @@
+:root {
+    --bg: #ffffff;
+    --text: #000000;
+    --card: #f0f0f0;
+}
+
+body.dark {
+    --bg: #121212;
+    --text: #ffffff;
+    --card: #1e1e1e;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+        transition: 0.3s;
+}
+
+header {
+    padding: 20px;
+    background: #4CAF50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}.card:hover {
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+}

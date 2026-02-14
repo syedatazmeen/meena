@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+GB+J+Guides:ital@0;1&display=swap');
+
+*{
+    margin: 0;
+padding: 0;
+}
+
+
+nav{
+    text-align: center;
+    margin-top: 15px;
+}
+
+nav h3 {
+display: inline-block;
+margin: 12px;
+font-size: 22px;
+padding: 10px;
+border-radius: 15px;
+border: 1px solid transparent;
+transition: all 0.4 linear;
+}
+
+nav h3 a {
+color: purple;
+text-decoration: none;
+  font-family: "Playwrite GB J Guides", cursive;
+
+}
+
+nav h3 :hover{
+    
+    transform: translateY(-8%);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+}
